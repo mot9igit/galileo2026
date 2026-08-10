@@ -90,6 +90,9 @@ export default defineConfig({
         notFound: resolve(__dirname, "pages/404.html"),
         po: resolve(__dirname, "pages/po.html"),
         peripherals: resolve(__dirname, "pages/peripherals.html"),
+        configurator: resolve(__dirname, "pages/configurator.html"),
+        'easy-logic-school': resolve(__dirname, "pages/easy-logic-school.html"),
+        'easy-logic-templates': resolve(__dirname, "pages/easy-logic-templates.html"),
       },
       output: {
         entryFileNames: `js/[name].js`,

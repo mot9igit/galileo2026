@@ -456,41 +456,20 @@ const templatesAnchors = document.querySelectorAll(".templates-badges .anchors a
 const templatesItems = document.querySelectorAll(".templates-list .templates-list__item");
 
 if (templatesAnchors.length > 0 && templatesItems.length > 0) {
-  const tagMap = {
-    all: "tag_all",
-    transport: "tag_262",
-    "eco-driving": "tag_266",
-    identification: "tag_267",
-    peripherals: "tag_268",
-    geofences: "tag_269",
-    "fuel-control": "tag_270",
-    "remote-control": "tag_271",
-    "can-bus": "tag_272",
-    "algorithm-creation": "tag_275",
-    periphery: "tag_276",
-    "tracker-settings": "tag_277",
-    cellular: "tag_278",
-    troubleshooting: "tag_279",
-    diagnostics: "tag_280",
-    "data-transfer": "tag_311",
-    "creation-of-algorithms": "tag_319",
-  };
-
-  function filterTemplates(tag) {
+  function filterTemplates(tagClass) {
     templatesItems.forEach((item) => {
-      item.style.display = tag === "tag_all" || item.classList.contains(tag) ? "" : "none";
+      item.style.display = item.classList.contains(tagClass) ? "" : "none";
     });
   }
 
   templatesAnchors.forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
       e.preventDefault();
-      templatesAnchors.forEach((a) => a.classList.remove("active"));
-      this.classList.add("active");
+      templatesAnchors.forEach((a) => a.classList.remove("anchors-active"));
+      this.classList.add("anchors-active");
 
-      const name = this.textContent.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-");
-      const tag = tagMap[name] || "tag_all";
-      filterTemplates(tag);
+      const tagClass = this.getAttribute("href").replace(/^\./, "");
+      filterTemplates(tagClass);
     });
   });
 }

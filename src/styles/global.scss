@@ -1542,6 +1542,7 @@ body {
   text-decoration: none;
 }
 .anchors a.active,
+.anchors a.anchors-active,
 .anchors a:hover {
   background: #ececec;
   border: 1px solid #ececec;
@@ -2866,8 +2867,15 @@ body {
 .cases-list {
   display: block;
   margin-top: 56px;
+  .swiper-slide {
+    height: auto;
+    display: flex;
+  }
   .cases-list__item {
+    display: flex;
+    flex-direction: column;
     width: 100%;
+    height: 100%;
     background: #34383f;
     border-radius: 24px;
     overflow: hidden;
@@ -2880,6 +2888,9 @@ body {
       }
     }
     .cases-list__content {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
       padding: 24px 24px;
       a {
         display: block;
@@ -3713,6 +3724,9 @@ body {
 }
 
 .devices_big_list {
+  & > .dart-row > *{
+    margin-bottom: 32px;
+  }
   .devices_big_list__item {
     border-radius: 20px;
     height: 500px;
@@ -3864,7 +3878,7 @@ body {
     }
   }
   @media (max-width: $desktop) {
-    .dart-row {
+    & > .dart-row {
       > * {
         margin-bottom: 32px;
       }

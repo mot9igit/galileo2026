@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  {{> meta }}
+</head>
+
+<body>
+  <div class="dart_wrapper">
+    {{> header}}
+    <div class="dart_main">
+      <div class="page-hero page-hero-lbs"
+        style="background-image: url(/assets/templates/galileotlt/img/page-hero-bg-lbs.jpg)">
+        <div class="dart-container">
+          <div class="breadcrumbs">
+            <ul>
+              <li><a href="#">Main</a></li>
+              <li><a href="#">All products</a></li>
+              <li><a href="#">Technologies</a></li>
+              <li><span>LBS</span></li>
+            </ul>
+          </div>
+          <div class="page-hero-lbs__description">
+            <span class="text-name">Трек есть даже там, где нет GPS</span>
+            <div class="page-hero-lbs__image">
+              <img src="/assets/templates/galileotlt/img/lbs.png" alt="">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-default">
+        <div class="dart-container">
+          <div class="section-default__content">
+            <div class="technology_preview">
+              <div class="technology_preview__image">
+                <img src="/assets/templates/galileotlt/img/lbs_logo.png" alt="">
+              </div>
+              <div class="technology_preview__header">
+                <span>Сервис определения местоположения по сотовым вышкам, BLE и Wi-Fi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-default">
+        <div class="dart-container">
+          <div class="section-default__content">
+            <div class="block_steps">
+              <div class="dart-row">
+                <!-- item -->
+                <div class="d-col-lg-4">
+                  <div class="block_steps__item">
+                    <span class="block_steps__number">1.</span>
+                    <p>Терминал собирает данные об окружающих сотовых вышках и WiFi-точках и отправляет их на LBS-сервис
+                    </p>
+                  </div>
+                </div>
+                <!-- / item -->
+                <!-- item -->
+                <div class="d-col-lg-4">
+                  <div class="block_steps__item">
+                    <span class="block_steps__number">2.</span>
+                    <p>Сервис определяет координаты методом триангуляции по нескольким вышкам + Wi-Fi</p>
+                  </div>
+                </div>
+                <!-- / item -->
+                <!-- item -->
+                <div class="d-col-lg-4">
+                  <div class="block_steps__item">
+                    <span class="block_steps__number">3.</span>
+                    <p>Координаты возвращаются в терминал и подставляются в сообщения на сервер мониторинга</p>
+                  </div>
+                </div>
+                <!-- / item -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-default section-default-green-header section-default-big-vpadding">
+        <div class="dart-container">
+          <div class="section-default__header">
+            <h2>Преимущества Easy LBS</h2>
+          </div>
+          <div class="section-default__content">
+            <ol class="list_chain">
+              <li>Бесплатный период до конца 2026 года</li>
+              <li>Сокращение погрешнойстей и разрывов в треке</li>
+              <li>Кастомные списки BLE меток, WiFi точек доступа</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="section-default section-default-green-header section-default-with_bg section-default-big-vpadding"
+        style="background-image: url(/assets/templates/galileotlt/img/lbs_block_bg.png)">
+        <div class="dart-container">
+          <div class="section-default__header">
+            <h2>Как работает Easy LBS?</h2>
+          </div>
+          <div class="section-default__content">
+            <div class="content-block">
+              <div class="content-block__item">
+                <div class="dart-row dart-align-items-center">
+                  <div class="d-col-lg-4">
+                    <img src="/assets/templates/galileotlt/img/lbs_how_its_work.png" alt="">
+                  </div>
+                  <div class="d-col-lg-8">
+                    <ul>
+                      <li>Сервер EasyLBS — lbs.gsd1.io</li>
+                      <li>IMEI устройства подставляется автоматически</li>
+                      <li>Поддержка Wi-Fi для повышения точности</li>
+                      <li>Позиционирование через LBS, BLE и Wi-Fi</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-default section-default-green-header section-default-with_bg section-default-big-vpadding"
+        style="background-image: url(/assets/templates/galileotlt/img/lbs_block_bg.png)">
+        <div class="dart-container">
+          <div class="section-default__content">
+            <div class="video-block">
+              <div class="video-block__item">
+                <a href="https://rutube.ru/play/embed/1746e9ab481c5e70363927f8014e774e?autoplay=true" data-fancybox
+                  data-type="iframe" data-aspect-ratio="16/9">
+                  <img src="/assets/templates/galileotlt/img/video_lbs.jpg" alt="">
+                </a>
+                <a href="https://rutube.ru/play/embed/1746e9ab481c5e70363927f8014e774e?autoplay=true" data-fancybox
+                  data-type="iframe" data-aspect-ratio="16/9" class="dart-btn dart-btn-green">Смотреть видеоразбор и
+                  инструкцию по работе с Easy LBS</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="section-default section-default__header-center section-default__header-small section-default-big-vpadding">
+        <div class="dart-container">
+          <div class="section-default__header">
+            <h2>Использование скриптов для подстановки координат</h2>
+          </div>
+          <div class="section-default__content">
+            <div class="block_text_easy_logic">
+              <div class="dart-row dart-align-items-center">
+                <div class="d-col-lg-3">
+                  <div class="block_text_easy_logic__image">
+                    <img src="/assets/templates/galileotlt/img/easy-logic-logo.svg" alt="">
+                  </div>
+                </div>
+                <div class="d-col-lg-9">
+                  <div class="block_text_easy_logic__content">
+                    <span class="block_text_easy_logic__title">Easy Logic — альтернативный вариант работы в условиях
+                      РЭБ</span>
+                    <p>Используйте скрипты для работы со списком BLE меток и координатами привязанным к ним, которые
+                      лежат в файле в памяти прибора</p>
+                    <p>Способ позволяет без GPS и GSM писать нужные координаты в пакеты телеметрии, а затем при
+                      восстановлении связи отправлять их в ПО</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-default section-default-big-vpadding">
+        <div class="dart-container">
+          <div class="section-default__header">
+            <h2>Узнайте, как Easy LBS поможет именно вам:</h2>
+          </div>
+          <div class="section-default__content">
+            <form action="#" class="form-grow-up">
+              <div class="dart-row dart-align-items-end">
+                <div class="d-col-12 d-col-lg-6">
+                  <div class="dart-input dart-input-big">
+                    <input type="text" name="name" placeholder="Name" autocomplete="on" />
+                  </div>
+                  <div class="dart-input dart-input-big">
+                    <input type="text" name="email" placeholder="E-mail" autocomplete="on" />
+                  </div>
+                  <div class="dart-input dart-input-big">
+                    <input type="text" name="text" placeholder="Comment" autocomplete="off" />
+                  </div>
+                </div>
+                <div class="d-col-12 d-col-lg-6">
+                  <div class="dart-btn-container">
+                    <button class="dart-btn dart-btn-primary dart-btn-medium">
+                      Go
+                    </button>
+                    <span class="desc">In order to provide you the content requested, we need
+                      to store and process your personal data.</span>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    {{> footer}}
+  </div>
+  {{> scripts}}
+</body>
+
+</html>

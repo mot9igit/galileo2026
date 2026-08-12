@@ -449,15 +449,16 @@ header{
         background: transparent;
         cursor: pointer;
         line-height: 1;
-        opacity: .4;
+        opacity: 1;
         transition: opacity .2s ease;
         img{
             display: block;
             width: 20px;
             height: 20px;
+            filter: invert(100%);
         }
         &:hover{
-            opacity: 1;
+            opacity: .9;
         }
         @media (max-width: $small-tablets){
             img{

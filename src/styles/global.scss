@@ -2808,6 +2808,9 @@ body {
 }
 
 .block_image {
+  .dart-row > * {
+    margin-bottom: $main-padding;
+  }
   .block_image__item {
     display: flex;
     align-items: center;
@@ -2831,6 +2834,9 @@ body {
     }
   }
   @media (max-width: $desktop) {
+    .dart-row > * {
+      margin-bottom: $main-padding-md;
+    }
     .block_image__item {
       gap: 32px;
       p {

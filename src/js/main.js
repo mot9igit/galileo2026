@@ -236,6 +236,37 @@ if (casesSliders.length > 0) {
   })
 }
 
+// slider card
+const sliderCards = document.querySelectorAll(".slider_card");
+if (sliderCards.length > 0) {
+  const dartContainerRef = document.querySelector(".dart_footer .dart-container");
+  const getSliderOffset = () => {
+    if (!dartContainerRef) return 0;
+    const rect = dartContainerRef.getBoundingClientRect();
+    const paddingLeft = parseFloat(getComputedStyle(dartContainerRef).paddingLeft) || 0;
+    return rect.left + paddingLeft;
+  };
+
+  sliderCards.forEach((sliderCard) => {
+    const swiperCard = new Swiper(sliderCard, {
+      slidesPerView: 1.25,
+      spaceBetween: 12,
+      slidesOffsetBefore: getSliderOffset(),
+      breakpoints: {
+        1200: { slidesPerView: 5.25, spaceBetween: 32 },
+        1024: { slidesPerView: 4.25, spaceBetween: 16 },
+        768: { slidesPerView: 3.25, spaceBetween: 12 },
+        400: { slidesPerView: 2.25, spaceBetween: 12 },
+      },
+    });
+
+    window.addEventListener("resize", () => {
+      swiperCard.params.slidesOffsetBefore = getSliderOffset();
+      swiperCard.update();
+    });
+  });
+}
+
 // hero slider
 const hero = document.querySelector(".hero");
 if (hero) {

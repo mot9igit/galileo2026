@@ -517,3 +517,17 @@ if (easyCourseAccordeons.length > 0) {
     }
   });
 }
+
+// content_wrap toggle
+const contentWraps = document.querySelectorAll(".content_wrap");
+if (contentWraps.length > 0) {
+  contentWraps.forEach((contentWrap) => {
+    const moreBtn = contentWrap.querySelector(".content_wrap_more");
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        contentWrap.classList.toggle("content_wrap-active");
+      });
+    }
+  });
+}

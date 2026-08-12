@@ -151,3 +151,15 @@
 		}
 	}
 }
+
+@media (max-width: $tablets){
+	.hidden-lg{
+		display: none;
+	}
+}
+
+@media (max-width: $small-tablets){
+	.hidden-md{
+		display: none;
+	}
+}

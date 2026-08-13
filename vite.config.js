@@ -89,6 +89,7 @@ export default defineConfig({
         search: resolve(__dirname, "pages/search.html"),
         technology: resolve(__dirname, "pages/technology.html"),
         lbs: resolve(__dirname, "pages/lbs.html"),
+        'easy-keeper': resolve(__dirname, "pages/easy-keeper.html"),
         cases: resolve(__dirname, "pages/cases.html"),
         case: resolve(__dirname, "pages/case.html"),
         notFound: resolve(__dirname, "pages/404.html"),

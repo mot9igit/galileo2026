@@ -1968,6 +1968,57 @@ body {
       }
     }
   }
+  &.page-hero-easy-keeper {
+    background-size: cover;
+    .page-hero-easy-keeper__description {
+      padding: 0 0 64px;
+      margin: 0 auto;
+      max-width: 1300px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      span{
+        display: block;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 38px;
+        line-height: 95%;
+        text-align: center;
+        color: var(--primary-bg);
+      }
+      .text-name {
+        display: block;
+        margin: 52px 0 0px;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 118px;
+        line-height: 1.3;
+        text-align: center;
+        color: var(--primary-bg);
+      }      
+    }
+    .page-hero-easy-keeper__image {
+      margin: 32px 0 -64px;
+      text-align: center;
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 128px;
+        display: block;
+        opacity: 1;
+        background: -webkit-gradient(linear, left bottom, left top, from(#FFFFFF), color-stop(14.58%, rgba(255, 255, 255, 0.95)), to(rgba(255, 255, 255, 0)));
+        background: -o-linear-gradient(bottom, #FFFFFF 0%, rgba(255, 255, 255, 0.95) 14.58%, rgba(255, 255, 255, 0) 100%);
+        background: linear-gradient(0deg, #FFFFFF 0%, rgba(255, 255, 255, 0.95) 14.58%, rgba(255, 255, 255, 0) 100%);
+      }
+      img{
+        display: inline-block;
+      }
+    }
+  }
   &.page-hero-easy-logic-school {
     background-size: cover;
     position: relative;
@@ -2163,6 +2214,18 @@ body {
         }
       }
     }
+    &.page-hero-easy-keeper {
+      .page-hero-easy-keeper__description {
+        .text-name {
+          font-size: 48px;
+        }
+        .page-hero-easy-keeper__image {
+          img{
+            max-width: 600px;
+          }
+        }
+      }
+    }
     p {
       font-size: 32px;
     }
@@ -2254,6 +2317,22 @@ body {
           font-size: 36px;
         }
         .page-hero-lbs__image {
+          img{
+            max-width: 100%;
+          }
+        }
+      }
+    }
+    &.page-hero-easy-keeper {
+      margin-bottom: 0;
+      .page-hero-easy-keeper__description {
+        span{
+          font-size: 16px;
+        }
+        .text-name {
+          font-size: 36px;
+        }
+        .page-hero-easy-keeper__image {
           img{
             max-width: 100%;
           }
@@ -5986,9 +6065,14 @@ body {
     -webkit-box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.25);
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.25);
     padding: 15px 15px;
+    &.technology_preview__image-no_padding{
+      padding: 0;
+      border-radius: 30px;
+    }
     img{
       width: 100%;
-      max-width: 194px
+      max-width: 194px;
+      display: block
     }
   }
   .technology_preview__header{
@@ -6423,6 +6507,12 @@ body {
         margin-top: 160px;
       }
     }
+    .decorated_items__image {
+      text-align: center;
+      img{
+        display: inline-block;
+      }
+    }
     p {
       font-style: normal;
       font-weight: 500;
@@ -6480,10 +6570,10 @@ body {
   @media (max-width: $tablets) {
     .decorated_items__item {
       & + .decorated_items__item {
-        margin-top: 0;
-        .decorated_items__image {
-          min-height: 260px;
-        }
+        margin-top: 64px;        
+      }
+      .decorated_items__image {
+        margin-bottom: 32px;
       }
       p{
         font-size: 18px;
@@ -6534,8 +6624,8 @@ body {
 			border-radius: 16px;
 			padding: 3px 3px;
 			img {
-				width: 58px;
-				height: 58px;
+				width: 100px;
+				height: 100px;
 			}
 		}
 		.big_cards__tech_logo.shadow_easygrad {
@@ -6549,11 +6639,14 @@ body {
 			right: 48px;
 		}
 		.big_cards__image {
-			margin-top: 32px;
 			position: relative;
+      & + *{
+        margin-top: 32px;
+      }
 			img {
 				z-index: 3;
 				position: relative;
+        max-height: 200px;
 			}
 			.big_cards__line_right {
 				width: 600px;
@@ -6584,7 +6677,18 @@ body {
 			font-size: 32px;
 			line-height: 130%;
 			letter-spacing: -0.02em;
+      & + *{
+        margin-top: 32px;
+      }
 		}
+    p{
+      font-style: normal;
+      font-weight: 500;
+      font-size: 32px;
+      line-height: 1.3;
+      color: #9D9FA0;
+      margin-bottom: 32px;
+    }
 	}
 	.big_cards__item.big_cards__item-easy_shadow {
 		-webkit-box-shadow: 2.4px 4.8px 32px #4B9EFF, -2.4px -3.6px 32px #A359AB;
@@ -6613,9 +6717,95 @@ body {
 		background: url(/assets/templates/galileotlt/img/eco/5_bg.svg) no-repeat, #000000;
     background-size: cover;
 	}
+  @media (max-width: $desktop){
+    .big_cards__item {
+      min-height: 500px;
+      span.default {
+        font-size: 18px;
+      }
+      p{
+        font-size: 18px;
+      }
+    }    
+  }
   @media (max-width: $tablets){
     .big_cards__item {
       height: 400px;
+      span.default {
+        font-size: 16px;
+      }
+      p{
+        font-size: 16px;
+      }
+    }    
+  }
+}
+
+.tech_description{
+  .tech_description__item{
+    padding: 24px 24px 250px;
+    height: 100%;
+    border: 1px solid #30D672;
+    border-radius: 24px;
+    position: relative;
+    .tech_description__description{
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      text-align: right;
+      span{
+        max-width: 300px;
+        display: block;
+        text-align: left;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 26px;
+        line-height: 1.3;
+        background: linear-gradient(180deg, #18A8E3 70.67%, #59B541 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-fill-color: transparent;
+      }
+      img{
+        max-height: 83px;
+      }
     }
+    p{
+      display: block;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 26px;
+      line-height: 1.3;
+      color: #000000;
+    }
+  }
+  @media (max-width: $desktop){
+    .tech_description__item{
+      .tech_description__description{
+        span{
+          font-size: 18px;
+        }        
+      }
+      p{
+        font-size: 18px;
+      }
+    }    
+  }
+  @media (max-width: $tablets){
+    .dart-row > *{
+      margin-bottom: 24px;
+    }
+    .tech_description__item{
+      .tech_description__description{
+        span{
+          font-size: 18px;
+        }        
+      }
+      p{
+        font-size: 18px;
+      }
+    }     
   }
 }

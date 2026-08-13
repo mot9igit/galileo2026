@@ -1,0 +1,35 @@
+<svg width="319" height="122" viewBox="0 0 319 122" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<path d="M181 117.664C292.621 117.664 294.634 130.276 292.621 1" stroke="url(#paint0_linear_965_5)" stroke-width="2" stroke-dasharray="3 3"/>
+<path d="M134 118.661C21.3821 118.661 19.351 131.381 21.3821 1" stroke="url(#paint1_linear_965_5)" stroke-width="2" stroke-dasharray="3 3"/>
+<line x1="157" y1="2" x2="157" y2="76" stroke="url(#paint2_linear_965_5)" stroke-width="2" stroke-dasharray="3 3"/>
+<circle cx="21" cy="6" r="6" fill="#30D672"/>
+<circle cx="157" cy="7" r="6" fill="#4B9EFF"/>
+<rect x="135" y="70.6094" width="49" height="51.191" fill="url(#pattern0_965_5)" fill-opacity="0.51"/>
+<rect x="270" y="70.6094" width="49" height="51.191" fill="url(#pattern1_965_5)" fill-opacity="0.51"/>
+<rect y="67.4766" width="49" height="51.191" fill="url(#pattern2_965_5)" fill-opacity="0.51"/>
+<circle cx="292" cy="7" r="6" fill="#A359AB"/>
+<defs>
+<pattern id="pattern0_965_5" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_965_5" transform="matrix(0.01 0 0 0.009572 0 0.0214001)"/>
+</pattern>
+<pattern id="pattern1_965_5" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_965_5" transform="matrix(0.01 0 0 0.009572 0 0.0214001)"/>
+</pattern>
+<pattern id="pattern2_965_5" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_965_5" transform="matrix(0.01 0 0 0.009572 0 0.0214001)"/>
+</pattern>
+<linearGradient id="paint0_linear_965_5" x1="237" y1="1" x2="237" y2="118" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A359AB"/>
+<stop offset="1" stop-color="#4B9EFF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_965_5" x1="77.5" y1="1" x2="77.5" y2="119" gradientUnits="userSpaceOnUse">
+<stop stop-color="#30D672"/>
+<stop offset="1" stop-color="#4B9EFF"/>
+</linearGradient>
+<linearGradient id="paint2_linear_965_5" x1="156" y1="39" x2="155" y2="39" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4B9EFF"/>
+<stop offset="1" stop-color="#4B9EFF"/>
+</linearGradient>
+<image id="image0_965_5" width="100" height="100" preserveAspectRatio="none" xlink:href="data:image/png;base64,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"/>
+</defs>
+</svg>

@@ -518,6 +518,19 @@ if (easyCourseAccordeons.length > 0) {
   });
 }
 
+// accordeon toggle
+const accordeonItems = document.querySelectorAll(".accordeon__item");
+if (accordeonItems.length > 0) {
+  accordeonItems.forEach((item) => {
+    const title = item.querySelector(".accordeon__panel_title");
+    if (title) {
+      title.addEventListener("click", function () {
+        item.classList.toggle("accordeon__item-active");
+      });
+    }
+  });
+}
+
 // content_wrap toggle
 const contentWraps = document.querySelectorAll(".content_wrap");
 if (contentWraps.length > 0) {

@@ -544,3 +544,51 @@ if (contentWraps.length > 0) {
     }
   });
 }
+
+// comparison table
+document.addEventListener("DOMContentLoaded", function () {
+  var table = document.querySelector(".comparison_table");
+  if (!table) return;
+
+  var headerRow = table.querySelector(".comparison_table__header-row");
+  if (!headerRow) return;
+
+  var headerCells = headerRow.querySelectorAll(".comparison_table__header_item");
+  var allRows = table.querySelectorAll("tr");
+
+  headerCells.forEach(function (headerCell, colIndex) {
+    var col = colIndex + 2;
+
+    headerCell.addEventListener("mouseenter", function () {
+      allRows.forEach(function (row) {
+        var cell = row.children[col - 1];
+        if (cell) cell.classList.add("comparison_table__col-highlighted");
+      });
+    });
+
+    headerCell.addEventListener("mouseleave", function () {
+      allRows.forEach(function (row) {
+        var cell = row.children[col - 1];
+        if (cell) cell.classList.remove("comparison_table__col-highlighted");
+      });
+    });
+  });
+
+  var closeBtns = table.querySelectorAll(".comparison_table__header_item__close");
+  closeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var th = btn.closest(".comparison_table__header_item");
+      if (!th) return;
+
+      var cellIndex = Array.from(headerRow.children).indexOf(th);
+      if (cellIndex < 0) return;
+
+      allRows.forEach(function (row) {
+        if (row.children[cellIndex]) {
+          row.children[cellIndex].remove();
+        }
+      });
+    });
+  });
+});

@@ -2,7 +2,8 @@
 @use 'vars' as *;
 
 header{
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 2;
     background: var(--primary-bg);
     padding: 12.5px 15px;
@@ -335,10 +336,12 @@ header{
                                         bottom: 6px;
                                         left: 6px;
                                         right: 6px;
+                                        font-size: 14px;
                                     }
                                 }
                             }
                             &.subnavigation__subitem-with_desc{
+                                width: 100%;
                                 span{
                                     font-size: 18px;
                                 }

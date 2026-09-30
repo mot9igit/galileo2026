@@ -23,5 +23,8 @@
   "dependencies": {
     "@fancyapps/ui": "^6.1.14",
     "swiper": "^14.0.7"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
   }
 }

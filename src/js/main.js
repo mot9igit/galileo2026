@@ -10,6 +10,8 @@ Fancybox.bind("[data-fancybox]", {
   dragToClose: false,
 });
 
+window.Fancybox = Fancybox;
+
 // search-form
 const searchToggles = document.querySelectorAll(".search-form__toggle");
 
@@ -274,10 +276,10 @@ if (hero) {
     modules: [Pagination, Autoplay],
     loop: true,
     speed: 800,
-    // autoplay: {
-    //   delay: 5000,
-    //   disableOnInteraction: false,
-    // },
+    autoplay: {
+      delay: 10000,
+      disableOnInteraction: false,
+    },
     pagination: {
       el: ".hero__pagination",
       clickable: true,
@@ -592,3 +594,37 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+// CAN form: древовидное меню (марка -> модель -> кузов)
+const canTrees = document.querySelectorAll("[data-can-tree]");
+
+if (canTrees.length > 0) {
+  canTrees.forEach((tree) => {
+    // раскрытие / сворачивание узлов
+    tree.querySelectorAll(".can_tree__toggle").forEach((toggle) => {
+      toggle.addEventListener("click", function (e) {
+        e.preventDefault();
+        const item = this.closest(".can_tree__item");
+        const sub = item ? item.querySelector(":scope > .can_tree__sub") : null;
+        if (!sub) return;
+
+        const expanded = this.getAttribute("aria-expanded") === "true";
+        this.setAttribute("aria-expanded", String(!expanded));
+        sub.hidden = expanded; // был открыт -> сворачиваем
+      });
+    });
+
+    // выбор кузова (листья)
+    tree.querySelectorAll(".can_tree__link").forEach((link) => {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        tree.querySelectorAll(".can_tree__link.is-active").forEach((l) => {
+          l.classList.remove("is-active");
+          l.removeAttribute("aria-current");
+        });
+        this.classList.add("is-active");
+        this.setAttribute("aria-current", "true");
+      });
+    });
+  });
+}

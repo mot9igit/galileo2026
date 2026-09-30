@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Локальный кэш данных CAN-формы (can.php)
+cache/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -595,36 +595,332 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-// CAN form: древовидное меню (марка -> модель -> кузов)
+// CAN form: дерево ТС (марка -> модель -> год) с параметрами CAN-шины.
+// Разметку готовит can.php (сниппет MODX), здесь только поведение.
 const canTrees = document.querySelectorAll("[data-can-tree]");
 
 if (canTrees.length > 0) {
-  canTrees.forEach((tree) => {
-    // раскрытие / сворачивание узлов
-    tree.querySelectorAll(".can_tree__toggle").forEach((toggle) => {
-      toggle.addEventListener("click", function (e) {
-        e.preventDefault();
-        const item = this.closest(".can_tree__item");
-        const sub = item ? item.querySelector(":scope > .can_tree__sub") : null;
-        if (!sub) return;
+  const CAN_FILTERS = {
+    all: null,
+    passenger: ["passenger"],
+    truck: ["truck"],
+    special: ["truck"],
+  };
+  const CAN_SEARCH_DELAY = 200;
 
-        const expanded = this.getAttribute("aria-expanded") === "true";
-        this.setAttribute("aria-expanded", String(!expanded));
-        sub.hidden = expanded; // был открыт -> сворачиваем
-      });
-    });
+  let canData = null;
+  let canDataLoaded = false;
+  let canDataError = "";
 
-    // выбор кузова (листья)
-    tree.querySelectorAll(".can_tree__link").forEach((link) => {
-      link.addEventListener("click", function (e) {
-        e.preventDefault();
-        tree.querySelectorAll(".can_tree__link.is-active").forEach((l) => {
-          l.classList.remove("is-active");
-          l.removeAttribute("aria-current");
+  // словарь + дерево индексов, который отдаёт can.php
+  function getCanData() {
+    if (canDataLoaded) return canData;
+    canDataLoaded = true;
+    const el = document.getElementById("can-data");
+    if (!el) return null;
+    try {
+      canData = JSON.parse(el.textContent);
+    } catch (e) {
+      canData = null;
+      canDataError = e.message;
+      console.error("[can_form] не удалось разобрать #can-data:", e);
+    }
+    return canData;
+  }
+
+  // поломанная выгрузка должна быть видна, а не молча игнорироваться
+  function canShowDataError(message, error) {
+    if (!message) return;
+    const box = document.createElement("div");
+    const title = document.createElement("h4");
+    const text = document.createElement("p");
+
+    title.textContent = "Параметры CAN-шины недоступны";
+    text.className = "can_form__hint";
+    text.textContent =
+      "Сниппет отдал некорректные данные, перезагрузите страницу. " + error;
+
+    box.appendChild(title);
+    box.appendChild(text);
+    message.innerHTML = "";
+    message.appendChild(box);
+  }
+
+  function canText(node) {
+    return node ? node.textContent.trim() : "";
+  }
+
+  // подпись уровня марки/модели
+  function canLabel(item) {
+    return canText(item.firstElementChild && item.firstElementChild.querySelector(".can_tree__label"));
+  }
+
+  function canSub(item) {
+    return item ? item.querySelector(":scope > .can_tree__sub") : null;
+  }
+
+  function canSetExpanded(item, expanded) {
+    const toggle = item.firstElementChild;
+    const sub = canSub(item);
+    if (!toggle || !sub) return;
+    toggle.setAttribute("aria-expanded", String(expanded));
+    sub.hidden = !expanded;
+  }
+
+  // разбор дерева: список листьев (годов) и список веток снизу вверх
+  function canIndex(tree) {
+    const branches = [];
+    const leaves = [];
+    const leafByEl = new Map();
+    const rootList = tree.querySelector(".can_tree");
+
+    if (!rootList) return { branches, leaves, leafByEl };
+
+    rootList.querySelectorAll(":scope > li.can_tree__item").forEach((mark) => {
+      const markName = canLabel(mark);
+      branches.push({ el: mark });
+
+      const sub = canSub(mark);
+      if (!sub) return;
+
+      sub.querySelectorAll(":scope > li.can_tree__item").forEach((model) => {
+        const modelName = canLabel(model);
+        branches.push({ el: model });
+
+        model.querySelectorAll(":scope > .can_tree__sub > li.can_tree__leaf").forEach((leaf) => {
+          const link = leaf.querySelector(".can_tree__link");
+          if (!link) return;
+
+          const year = link.getAttribute("data-year") || canText(link.querySelector(".can_tree__text"));
+          const typeHolder = link.closest("[data-type]");
+          const item = {
+            el: leaf,
+            link: link,
+            mark: markName,
+            model: modelName,
+            year: year,
+            vehicle:
+              link.getAttribute("data-vehicle") ||
+              [markName, modelName, year].filter(Boolean).join(" "),
+            type: typeHolder ? typeHolder.getAttribute("data-type") : "",
+          };
+
+          leaves.push(item);
+          leafByEl.set(leaf, item);
         });
-        this.classList.add("is-active");
-        this.setAttribute("aria-current", "true");
       });
     });
+
+    return { branches, leaves, leafByEl };
+  }
+
+  function canLegend() {
+    const legend = document.createElement("div");
+    const green = document.createElement("span");
+    const grey = document.createElement("span");
+
+    legend.className = "can_form__legend";
+    green.className = "cangreen";
+    grey.className = "cangrey";
+
+    legend.appendChild(green);
+    legend.appendChild(document.createTextNode(" - параметр проверен, "));
+    legend.appendChild(grey);
+    legend.appendChild(document.createTextNode(" - параметр не подтвержден"));
+
+    return legend;
+  }
+
+  function canShowParameters(state, item) {
+    const data = getCanData();
+    const models = data && data.marks && data.marks[item.mark];
+    const years = models && models[item.model];
+    const entry = years && years[item.year];
+
+    // без выгрузки (макет страницы) блок с параметрами не трогаем,
+    // но поломанный JSON показываем, иначе баг не заметить
+    if (!data) {
+      if (canDataError) canShowDataError(state.message, canDataError);
+      return;
+    }
+    if (!entry || !state.message) return;
+
+    const block = document.createElement("div");
+    const title = document.createElement("h4");
+    const list = document.createElement("ul");
+
+    block.className = "message";
+    title.textContent = "Найденные параметры для " + item.vehicle;
+
+    // p — плоский список: [индекс параметра, статус, индекс, статус, ...].
+    // Вложенные пары в JSON нельзя: MODX вырезает «[[...]]» из вывода сниппета.
+    for (let i = 0; i + 1 < entry.p.length; i += 2) {
+      const li = document.createElement("li");
+      li.className = "status_" + entry.p[i + 1];
+      li.textContent = data.params[entry.p[i]];
+      list.appendChild(li);
+    }
+
+    block.appendChild(title);
+    block.appendChild(list);
+    block.appendChild(canLegend());
+
+    state.message.innerHTML = "";
+    state.message.appendChild(block);
+    state.message.scrollTop = 0;
+  }
+
+  function canEnsureEmpty(tree) {
+    let empty = tree.querySelector(".can_form__empty");
+    if (empty) return empty;
+
+    empty = document.createElement("p");
+    empty.className = "can_form__empty";
+    empty.textContent = "Ничего не найдено";
+    tree.appendChild(empty);
+
+    return empty;
+  }
+
+  canTrees.forEach((tree) => {
+    const form = tree.closest(".can_form");
+    const index = canIndex(tree);
+    const activeBtn = form
+      ? form.querySelector(".can_form__button.can_form__button-active")
+      : null;
+
+    const state = {
+      branches: index.branches,
+      leaves: index.leaves,
+      leafByEl: index.leafByEl,
+      message: form ? form.querySelector(".can_form__message") : null,
+      filter: activeBtn ? activeBtn.getAttribute("data-type") : "all",
+      query: "",
+      manual: null,
+    };
+    state.empty = canEnsureEmpty(tree);
+
+    const allowedTypes = () => {
+      const data = getCanData();
+      const filters = (data && data.filters) || CAN_FILTERS;
+      const allowed = filters[state.filter];
+      return allowed === undefined ? CAN_FILTERS[state.filter] || null : allowed;
+    };
+
+    const isNeutral = () => state.filter === "all" && state.query === "";
+
+    function applyFilters() {
+      const allowed = allowedTypes();
+      let found = 0;
+
+      state.leaves.forEach((item) => {
+        const typeOk = !allowed || allowed.indexOf(item.type) !== -1;
+        const textOk =
+          !state.query ||
+          item.mark.toLowerCase().indexOf(state.query) !== -1 ||
+          item.model.toLowerCase().indexOf(state.query) !== -1 ||
+          item.year.toLowerCase().indexOf(state.query) !== -1;
+
+        item.el.hidden = !(typeOk && textOk);
+        if (!item.el.hidden) found++;
+      });
+
+      // ветки чистим снизу вверх: модель, затем марка
+      for (let i = state.branches.length - 1; i >= 0; i--) {
+        const branch = state.branches[i];
+        branch.el.hidden = !branch.el.querySelector(".can_tree__leaf:not([hidden])");
+      }
+
+      if (isNeutral()) {
+        // возвращаем состояние, которое было до фильтрации
+        if (state.manual) {
+          state.manual.forEach((expanded, el) => canSetExpanded(el, expanded));
+          state.manual = null;
+        }
+      } else {
+        if (!state.manual) {
+          state.manual = new Map();
+          state.branches.forEach((branch) => {
+            const toggle = branch.el.firstElementChild;
+            state.manual.set(
+              branch.el,
+              !!toggle && toggle.getAttribute("aria-expanded") === "true"
+            );
+          });
+        }
+        state.branches.forEach((branch) => canSetExpanded(branch.el, !branch.el.hidden));
+      }
+
+      state.empty.hidden = found > 0;
+    }
+
+    // раскрытие / сворачивание узлов и выбор года
+    tree.addEventListener("click", function (e) {
+      const toggle = e.target.closest(".can_tree__toggle");
+
+      if (toggle && tree.contains(toggle)) {
+        e.preventDefault();
+        const item = toggle.closest(".can_tree__item");
+        if (item) canSetExpanded(item, toggle.getAttribute("aria-expanded") !== "true");
+        return;
+      }
+
+      const link = e.target.closest(".can_tree__link");
+      if (!link || !tree.contains(link)) return;
+
+      e.preventDefault();
+
+      const leaf = link.closest(".can_tree__leaf");
+      const item = state.leafByEl.get(leaf);
+      if (!item) return;
+
+      state.leaves.forEach((other) => {
+        other.link.classList.toggle("is-active", other === item);
+        if (other === item) {
+          other.link.setAttribute("aria-current", "true");
+        } else {
+          other.link.removeAttribute("aria-current");
+        }
+      });
+
+      canShowParameters(state, item);
+    });
+
+    // поиск по марке, модели и году
+    const searchForm = form && form.querySelector(".can_form__search");
+    const input = searchForm && searchForm.querySelector("input[name='search']");
+
+    if (searchForm) {
+      searchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+      });
+    }
+
+    if (input) {
+      state.query = input.value.trim().toLowerCase();
+      let searchTimer = null;
+
+      input.addEventListener("input", function () {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(function () {
+          state.query = input.value.trim().toLowerCase();
+          applyFilters();
+        }, CAN_SEARCH_DELAY);
+      });
+    }
+
+    // фильтр по типу техники
+    if (form) {
+      const buttons = form.querySelectorAll(".can_form__button[data-type]");
+      buttons.forEach((button) => {
+        button.addEventListener("click", function () {
+          buttons.forEach((b) => b.classList.toggle("can_form__button-active", b === this));
+          state.filter = this.getAttribute("data-type");
+          applyFilters();
+        });
+      });
+    }
+
+    if (!isNeutral()) applyFilters();
   });
 }

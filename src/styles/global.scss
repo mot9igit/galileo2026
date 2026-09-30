@@ -7755,6 +7755,21 @@ ol.linear_list {
     }
   }
 
+  // --- состояние «ничего не найдено» внутри дерева ---
+  &__empty {
+    margin: 0;
+    padding: 24px 12px;
+    text-align: center;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #9D9FA0;
+    &[hidden] {
+      display: none;
+    }
+  }
+
   .can_tree {
     list-style: none;
     margin: 0;
@@ -7932,6 +7947,17 @@ ol.linear_list {
       letter-spacing: -0.01em;
       color: #151515;
       padding: 0 0 20px;
+      & + * {
+        padding-top: 0;
+      }
+    }
+    .can_form__hint {
+      font-style: normal;
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 150%;
+      letter-spacing: -0.01em;
+      color: #9D9FA0;
     }
     ul {
       list-style-type: none;

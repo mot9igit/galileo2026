@@ -724,9 +724,9 @@ if (canTrees.length > 0) {
     grey.className = "cangrey";
 
     legend.appendChild(green);
-    legend.appendChild(document.createTextNode(" - параметр проверен, "));
+    legend.appendChild(document.createTextNode(" -  parameter checked"));
     legend.appendChild(grey);
-    legend.appendChild(document.createTextNode(" - параметр не подтвержден"));
+    legend.appendChild(document.createTextNode(" - parameter hasn't confirmed"));
 
     return legend;
   }
@@ -750,7 +750,7 @@ if (canTrees.length > 0) {
     const list = document.createElement("ul");
 
     block.className = "message";
-    title.textContent = "Найденные параметры для " + item.vehicle;
+    title.textContent = "Parameters for " + item.vehicle;
 
     // p — плоский список: [индекс параметра, статус, индекс, статус, ...].
     // Вложенные пары в JSON нельзя: MODX вырезает «[[...]]» из вывода сниппета.

@@ -7,7 +7,12 @@
 @use "base";
 @use "dropdown";
 @use "header";
+@use "top-banner";
 @use "footer";
+@use "reviews";
+@use "careers";
+@use "content-pages";
+@use "modal";
 
 body {
   font-family: "Graphik LCG", sans-serif;
@@ -360,6 +365,9 @@ body {
       position: absolute;
       top: 24px;
       left: 24px;
+      .badges__item + .badges__item{
+        margin-top: 8px;
+      }
     }
   }
   .news-item__text {
@@ -3608,6 +3616,9 @@ body {
 
 .products-list {
   margin-top: 56px;
+  > .dart-row > * {
+    margin-bottom: $main-padding;
+  }
   .products-list__item {
     padding: 40px 32px;
     background: #eff0f2;
@@ -3686,6 +3697,9 @@ body {
     }
   }
   @media (max-width: $desktop) {
+    > .dart-row > * {
+      margin-bottom: $main-padding-md;
+    }
     .products-list__item {
       flex-wrap: wrap;
       .products-list__content {
@@ -6350,6 +6364,23 @@ body {
           margin-top: 32px;
         }
       }
+    }
+  }
+}
+
+.case-video-links{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  .dart-btn{
+    min-width: 300px;
+    text-align: center;
+  }
+  @media (max-width: $tablets) {
+    .dart-btn{
+      width: 100%;
+      min-width: 0;
     }
   }
 }

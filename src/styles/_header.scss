@@ -7,6 +7,11 @@ header{
     z-index: 2;
     background: var(--primary-bg);
     padding: 12.5px 15px;
+    .header__logo{
+        img{
+            max-height: 35px;
+        }
+    }
     .header__right{
         display: flex;
         align-items: center;
@@ -112,6 +117,12 @@ header{
                     width: 20%;
                     padding-left: 10px;
                     padding-right: 10px;
+                    &:not(.subnavigation__subitem-with_desc){
+                        margin-bottom: 32px;
+                        a{
+                            flex-wrap: nowrap;
+                        }
+                    }
                     &.subnavigation__subitem-big{
                         width: 25%;
                         a{
@@ -167,8 +178,10 @@ header{
                         img{
                             display: inline-block;
                             max-width: 36px;
+                            flex-shrink: 0;
                             & + *{
-                                margin-left: 20px;
+                                margin-left: 12px;
+                                min-width: 0;
                             }
                         }
                         &:hover{
@@ -195,6 +208,9 @@ header{
                     }
                     .subnavigation__subitem{
                         width: 33.333333%;
+                        &:not(.subnavigation__subitem-with_desc){
+                            margin-bottom: 20px;
+                        }
                         &.subnavigation__subitem-big{
                             width: 33.333333%;
                             a{
@@ -220,7 +236,7 @@ header{
         top: 0;
         .header__logo{
             img{
-                max-height: 29px;
+                max-height: 35px;
             }
         }
         .header__right{
@@ -310,6 +326,7 @@ header{
                         gap: 6px;
                         .subnavigation__subitem{
                             width: 100%;
+                            margin-bottom: 0;
                             &.subnavigation__subitem-big{                                
                                 width: calc(33.333333% - 12px);
                                 position: relative;

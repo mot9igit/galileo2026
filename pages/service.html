@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  {{> meta }}
+  <link rel="stylesheet" href="/css/source-layout.css">
+  <link rel="stylesheet" href="/css/source-layout-adapter.css">
+</head>
+<body>
+  <div class="dart_wrapper">
+    {{> header}}
+    <main class="dart_main source-layout source-layout--service">
+<div class="text_banner">
+        <div class="dart-container">
+            <a href="#" class="type">Поддержка</a>
+            <h1>Сервисное <br>обслуживание</h1>
+        </div>
+    </div>
+    <div class="subscribe_form dart_mv-3">
+        <div class="dart-container">
+            
+            <form action="https://galileosky.ru/texnicheskoe/ajax/getstatus.html" class="form-get-status" method="POST">
+                <div class="dart-row">
+                    <div class="source-col source-col-xl-1" style="--col-xl: 12.5%;">
+                    </div>
+                    <div class="source-col source-col-xl-6" style="--col-xl: 75%;">
+                        <span>Статус ремонта и гарантийный срок:</span>
+                        <div class="dart-row">
+                            <div class="source-col source-col-xl-66" style="--col-xl: 66.666667%;">
+                                <input type="text" name="imei" placeholder="Введите IMEI">
+                            </div>
+                            <div class="source-col source-col-xl-33" style="--col-xl: 33.333333%;">
+                                <button data-loading-text="Загрузка..." class="dart-btn dart-btn-primary dart-btn-rounded" type="submit">Проверить</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="source-col source-col-xl-1" style="--col-xl: 12.5%;">
+                    </div>
+                </div>   
+            </form>             
+        </div>
+    </div>
+    
+    <div class="section-default section-default__header-small section-default-big-vpadding">
+        <div class="dart-container">
+            <div class="dart-row">
+                <div class="d-col-12 d-col-lg-3">
+                    <div class="section-default__header">
+                        <h2>Этапы ремонта</h2>
+                    </div>
+                </div>
+
+                <div class="d-col-12 d-col-lg-9">
+                    <div class="section-default__content">
+                        <div class="faq-accordion" data-accordion>
+                            <!-- item -->
+                            <div class="faq-accordion__item" data-accordion-item>
+                                <h3 class="faq-accordion__heading">
+                                    <button type="button" class="faq-accordion__trigger" id="service-faq-trigger-1" data-accordion-trigger>
+                                        <span>Диагностика перед отправкой</span>
+                                        <span class="faq-accordion__icon" aria-hidden="true"></span>
+                                    </button>
+                                </h3>
+                                <div class="faq-accordion__panel" id="service-faq-panel-1" role="region" aria-labelledby="service-faq-trigger-1" data-accordion-panel hidden>
+                                    <div class="faq-accordion__body content-block__item">
+                                        <div class="dart-row">
+                                            <div class="d-col-12 d-col-xl-8">
+                                                <p>Перед отправкой терминала в сервисный центр проведите диагностику удаленно и попробуйте устранить неисправность с техподдержкой Galileosky. Напишите на support@7gis.ru, укажите IMEI и причину обращения. Если при получении мы не обнаружим дефектов, то вам нужно будет заплатить за диагностику.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / item -->
+
+                            <!-- item -->
+                            <div class="faq-accordion__item" data-accordion-item>
+                                <h3 class="faq-accordion__heading">
+                                    <button type="button" class="faq-accordion__trigger" id="service-faq-trigger-2" data-accordion-trigger>
+                                        <span>Отправка прибора</span>
+                                        <span class="faq-accordion__icon" aria-hidden="true"></span>
+                                    </button>
+                                </h3>
+                                <div class="faq-accordion__panel" id="service-faq-panel-2" role="region" aria-labelledby="service-faq-trigger-2" data-accordion-panel hidden>
+                                    <div class="faq-accordion__body content-block__item">
+                                        <div class="dart-row">
+                                            <div class="d-col-12 d-col-xl-8">
+                                                <p>Вместе с терминалом необходимо отправить номер договора на ремонт, заполненную заявку на ремонт с указанием неисправности и IMEI каждого прибора. Просим вас отправлять оборудование без антенн, шнуров, лотков, SIM-карт. Отправка приборов на ремонт осуществляется самостоятельно до адреса сервисного центра.</p>
+                                                <p>Россия, 614065, г. Пермь, Космонавтов шоссе, д. 320Б, к. 3</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / item -->
+
+                            <!-- item -->
+                            <div class="faq-accordion__item" data-accordion-item>
+                                <h3 class="faq-accordion__heading">
+                                    <button type="button" class="faq-accordion__trigger" id="service-faq-trigger-3" data-accordion-trigger>
+                                        <span>Ремонт оборудования</span>
+                                        <span class="faq-accordion__icon" aria-hidden="true"></span>
+                                    </button>
+                                </h3>
+                                <div class="faq-accordion__panel" id="service-faq-panel-3" role="region" aria-labelledby="service-faq-trigger-3" data-accordion-panel hidden>
+                                    <div class="faq-accordion__body content-block__item">
+                                        <div class="dart-row">
+                                            <div class="d-col-12 d-col-xl-8">
+                                                <p>По результатам диагностики и ремонта мы отправим вам рекламационный ответ с подробным описанием причин неисправностей и замененных компонентов.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / item -->
+
+                            <!-- item -->
+                            <div class="faq-accordion__item" data-accordion-item>
+                                <h3 class="faq-accordion__heading">
+                                    <button type="button" class="faq-accordion__trigger" id="service-faq-trigger-4" data-accordion-trigger>
+                                        <span>Оплата негарантийного ремонта</span>
+                                        <span class="faq-accordion__icon" aria-hidden="true"></span>
+                                    </button>
+                                </h3>
+                                <div class="faq-accordion__panel" id="service-faq-panel-4" role="region" aria-labelledby="service-faq-trigger-4" data-accordion-panel hidden>
+                                    <div class="faq-accordion__body content-block__item">
+                                        <div class="dart-row">
+                                            <div class="d-col-12 d-col-xl-8">
+                                                <p>Если гарантийный срок на оборудование истек или были нарушены условия эксплуатации, мы отправим счет на оплату.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / item -->
+
+                            <!-- item -->
+                            <div class="faq-accordion__item" data-accordion-item>
+                                <h3 class="faq-accordion__heading">
+                                    <button type="button" class="faq-accordion__trigger" id="service-faq-trigger-5" data-accordion-trigger>
+                                        <span>Получение отремонтированного терминала</span>
+                                        <span class="faq-accordion__icon" aria-hidden="true"></span>
+                                    </button>
+                                </h3>
+                                <div class="faq-accordion__panel" id="service-faq-panel-5" role="region" aria-labelledby="service-faq-trigger-5" data-accordion-panel hidden>
+                                    <div class="faq-accordion__body content-block__item">
+                                        <div class="dart-row">
+                                            <div class="d-col-12 d-col-xl-8">
+                                                <p>Мы отправим прибор сразу после ремонта. На ваш email придет уведомление об отправке с номером транспортной накладной. Если ремонт был выполнен не по гарантии, то приборы отправляются после оплаты счета.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / item -->
+
+                            <!-- item -->
+                            <div class="faq-accordion__item" data-accordion-item>
+                                <h3 class="faq-accordion__heading">
+                                    <button type="button" class="faq-accordion__trigger" id="service-faq-trigger-6" data-accordion-trigger>
+                                        <span>Условия гарантии</span>
+                                        <span class="faq-accordion__icon" aria-hidden="true"></span>
+                                    </button>
+                                </h3>
+                                <div class="faq-accordion__panel" id="service-faq-panel-6" role="region" aria-labelledby="service-faq-trigger-6" data-accordion-panel hidden>
+                                    <div class="faq-accordion__body content-block__item">
+                                        <div class="dart-row">
+                                            <div class="d-col-12 d-col-xl-8">
+                                                <p>Гарантийный срок на ваш терминал указан в гарантийном талоне. Для уточнения информации направьте запрос с указанием IMEI прибора на адрес sales@7gis.ru.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / item -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section-default section-default-without-top-padding section-default__header-small">
+        <div class="dart-container">
+            <div class="dart-row">
+                <div class="d-col-12 d-col-lg-4">
+                    <div class="section-default__header">
+                        <h2>Отправка устройств</h2>
+                        <span class="section-default__desc">Пожалуйста, заполните форму и отправьте терминалы через ТК</span>
+                    </div>
+                </div>
+                <div class="d-col-12 d-col-lg-8">
+                    <div class="section-default__content">
+                        <div class="content-contacts">
+                            <div class="content-contacts__row">
+                                <span class="content-contacts__label">Компания</span>
+                                <span class="content-contacts__value" style="font-size: 24px">ООО "НПО "ГалилеоСкай"</span>
+                            </div>
+                            <div class="content-contacts__row">
+                                <span class="content-contacts__label">Адрес</span>
+                                <span class="content-contacts__value" style="font-size: 24px">Россия, 614065 г. Пермь, Космонавтов шоссе, д. 320Б, к. 3</span>
+                            </div>
+                            <div class="content-contacts__row">
+                                <span class="content-contacts__label">Получатель</span>
+                                <span class="content-contacts__value" style="font-size: 24px">Логист</span>
+                            </div>
+                            <div class="content-contacts__row">
+                                <span class="content-contacts__label">Контактный телефон</span>
+                                <span class="content-contacts__value" style="font-size: 24px">
+                                    <a href="tel:+73422700799">+7 (342) 2-700-799</a><br>
+                                    добавочный 220
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-default section-default__header-small" style="border-top: 1px solid #d9dbdd;">
+        <div class="dart-container">
+            <div class="dart-row">
+                <div class="d-col-12 d-col-lg-4">
+                    <div class="section-default__header">
+                        <h2>Обратите внимание</h2>
+                    </div>
+                </div>
+                <div class="d-col-12 d-col-lg-8">
+                    <div class="section-default__content content-block__item">
+                        <p>Терминалы Galileosky принимаются на диагностику и ремонт только в сопровождении следующих документов:</p>
+                        <ul>
+                            <li>подписанного договора на ремонт;</li>
+                            <li>заполненной и подписанной заявки на ремонт.</li>
+                        </ul>
+                        <p>В случае требования заказчика сбросить ПИН-код на терминале потребуются копии документов, подтверждающих право собственности на оборудование (договор поставки, установки, или купли-продажи), паспорт или гарантийный талон.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section-default def-section_default-style border-all_green dart_mb-5 source-section" id="remont">
+    <div class="dart-container">
+        <form action="podderzhka/servis.html" method="post" id="form_repair" class="ajax_form" data-success='<p class="desc"><span class="green">Ваша заявка принята! Вы можете выслать приборы в ремонт по адресу Россия, 614065 г. Пермь, Космонавтов шоссе, д. 320Б, к. 3</span></p>'>
+	<input type="hidden" name="page" value="Сервисное обслуживание">
+	<input type="hidden" name="pageid" value="38">
+	<input type="hidden" name="formname" value="Заявка на ремонт">
+	<input type="hidden" name="event" value="">
+	<div class="d-col-sm-6 hidden">
+		<div class="form-group">
+			<input type="text" name="username" class="username" placeholder="Вася"> 
+		</div>
+	</div>
+	<div class="dart-row">
+		<div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+            <h2>Заявка на ремонт</h2>
+			<div class="message"></div>
+			<div class="fields">
+				<div class="form_input_group input_pl">
+					<input type="text" class="base_input" id="form_repair_name" name="name" placeholder="Ваше имя">
+					<label for="form_repair_name" class="s-complex-input__label">Ваше имя</label>
+				</div>
+				<div class="dart-row">
+					<div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+						<div class="form_input_group input_pl">
+							<input type="text" class="base_input" id="form_repair_email" name="email" placeholder="Email">
+							<label for="form_repair_email" class="s-complex-input__label">Email</label>
+						</div>
+					</div>
+					<div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+						<div class="form_input_group input_pl phone">
+							<input type="text" class="base_input" id="form_repair_phone" name="phone" placeholder="Телефон">
+							<label for="form_repair_phone" class="s-complex-input__label">Телефон</label>
+						</div>
+					</div>
+				</div>
+				<div class="form_input_group input_pl">
+					<input type="text" class="base_input" id="form_repair_company" name="company" placeholder="Компания">
+					<label for="form_repair_company" class="s-complex-input__label">Компания</label>
+				</div>
+				<div class="form_input_group input_pl">
+					<input type="text" class="base_input" id="form_repair_inn" name="inn" placeholder="ИНН" required="">
+					<label for="form_inn_company" class="s-complex-input__label">ИНН</label>
+				</div>
+				<div class="form_input_group input_pl">
+					<input type="text" class="base_input" id="form_repair_num_contract" name="num_contract" placeholder="Номер договора на ремонт">
+					<label for="form_repair_num_contract" class="s-complex-input__label">Номер договора на ремонт</label>
+				</div>
+				<a href="#dogovor" class="nodogovor nodogovor_s nodogovor_b">Нет договора на ремонт?</a>
+				<a href="/assets/files/docs/act_reclamation.docx" class="nodogovor_s nodogovor_b" download target="_blank">Скачать акт рекламации</a>
+			</div>
+        </div>
+		<div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+			<div class="fields">
+				<div class="model_info">
+					<div class="form_input_group input_pl">
+
+						<select name="model_name[]" id="model_name[]" class="base_input">
+							<option value="" disabled="" selected="">Выберите модель</option>
+							<option value="Модельный ряд Galileosky 10 ACH">Модельный ряд Galileosky 10 ACH</option>
+							<option value="Модельный ряд Galileosky 10">Модельный ряд Galileosky 10</option>
+							<option value="Модельный ряд Galileosky 7x">Модельный ряд Galileosky 7x</option>
+							<option value="Модельный ряд Galileosky XS">Модельный ряд Galileosky XS</option>
+							<option value="Модельный ряд Galileosky Base Block">Модельный ряд Galileosky Base Block</option>
+							<option value="Модельный ряд Galileosky 7.0">Модельный ряд Galileosky 7.0</option>
+							<option value="Модельный ряд Galileosky 5.0, 5.1">Модельный ряд Galileosky 5.0, 5.1</option>
+							<option value="Модельный ряд Galileosky 4.0">Модельный ряд Galileosky 4.0</option>
+							<option value="Модельный ряд Galileosky v2">Модельный ряд Galileosky v2</option>
+							<option value="Модельный ряд Boxfinder">Модельный ряд Boxfinder</option>
+						</select>
+						<label for="model_name[]" class="s-complex-input__label">Модель</label>
+					</div>
+					<div class="dart-row">
+						<div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+							<div class="form_input_group input_pl">
+								<input type="text" class="base_input" name="model_imei[]" placeholder="IMEI">
+								<label for="model_imei[]" class="s-complex-input__label">IMEI</label>
+							</div>
+						</div>
+						<div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+							<div class="form_input_group input_pl">
+								<input type="text" class="base_input" name="model_support_number[]" placeholder="Номер заявки в ТП">
+								<label for="model_support_number[]" class="s-complex-input__label">Номер заявки в ТП</label>
+							</div>
+						</div>
+					</div>
+					<div class="form_input_group">
+						<label for="">Описание неисправности</label>
+						<textarea name="model_text[]" class="base_textarea"></textarea>
+					</div>
+				</div>
+				<a href="#newmodel" class="newmodel nodogovor_s  mt--3 mb-5 weight-600">Добавить устройство</a>
+									<div class="dart_mt-1">
+						<div class="form-check">
+						  <input class="form-check-input" type="checkbox" value="1" name="agree" id="agree" required="">
+						  <label class="form-check-label" for="checkDefault">Нажимая кнопку «Отправить», 
+						я&nbsp;даю <a class="textNextPage" href="https://galileosky.ru/assets/files/docs/soglasie-na-obrabotku-personalnyix-dannyix-(1).pdf">согласие</a> на&nbsp;обработку 
+						моих персональных данных 
+						и&nbsp;принимаю условия.</label>
+						</div>
+					</div>
+								<div class="form_input_group">
+					<div class="form-check">
+					  <input class="form-check-input" type="checkbox" value="1" name="agree_email" id="agree_email" required="">
+					  <label class="form-check-label" for="agree_email">
+						Хочу получать актуальные новости из мира телематики по email												  
+					  </label>
+					</div>
+				</div>
+				<div class="form_input_group">
+					<div class="dart-row">
+						<div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+							<button class="dart-btn dart-btn-primary dart-btn-rounded dart-btn-block" type="submit">Отправить</button>
+						</div>
+						<div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+													</div>
+					</div>		
+				</div>
+				
+			</div>
+		</div>	
+	</div>
+
+	<input type="hidden" name="af_action" value="9f93c8c45a80f4cb2ffb9035ebbd2d7f">
+</form>    </div>
+</div>
+<div class="section-default def-section_default-style border-all_green tabs_form dart_mb-5 source-section" id="dogovor">
+    <div class="dart-container">
+        <div class="dart-row">
+            <div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+                <h2 class="text">Оформить договор на ремонт</h2>
+                <h2 class="text_success">Договор оформлен</h2>
+                <p class="text_success label_text">Договор на ремонт сформирован. Вы можете распечатать его, либо отправить на email, который указали при формировании заявки.</p>
+                <p class="text label_text"></p>
+                <!--<div class="buttons_container tabs_form-navigation">
+                    <a href="#" class="dart_btn dart_btn-tabs active" data-type="0">Физ. лицо</a>
+                    <a href="#" class="dart_btn dart_btn-tabs" data-type="1">Юр. лицо</a>
+                </div>-->
+            </div>
+            <div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+                <div class="repairAddButtons text-center">
+                    <a href="#" class="moreButton" target="_blank">Распечатать</a>
+                    <a href="#" class="toemail">Отправить на email</a>
+                </div>
+                <form action="texnicheskoe/ajax/dogovor.html" method="post" id="form_dogovor" class="dart_form">
+                    <div class="fields">
+                        <input type="hidden" name="page" value="Сервисное обслуживание">
+                        <input type="hidden" name="pageid" value="38">
+                        <input type="hidden" name="formname" value="Договор">
+                        <input type="hidden" name="status" value="1">
+                        <div class="d-col-sm-6 hidden">
+                            <div class="form-group">
+                                <input type="text" name="username" class="username" placeholder="Вася"> 
+                            </div>
+                        </div>
+                        <div class="form_input_group input_pl ur">
+                            <input type="text" class="base_input required" name="organization" id="organization_dog" placeholder="Компания">
+                            <label for="organization_dog" class="s-complex-input__label">Компания</label>
+                        </div>
+                        <div class="form_input_group input_pl fiz">
+                            <input type="text" class="base_input required" name="name" placeholder="Ваше имя">
+                            <label for="name" class="s-complex-input__label">Ваше имя</label>
+                        </div>
+                        <div class="dart-row">
+                            <div class="ur fiz source-col source-col-xl-4" style="--col-xl: 50%;">
+                                <div class="form_input_group input_pl">
+                                    <input type="text" class="base_input required" name="contactemail" placeholder="Email">
+                                    <label for="contactemail" class="s-complex-input__label">Email</label>
+                                </div>
+                            </div>
+                            <div class="ur fiz source-col source-col-xl-4" style="--col-xl: 50%;">
+                                <div class="form_input_group input_pl">
+                                    <input type="text" class="base_input required" name="contactphone" placeholder="Телефон">
+                                    <label for="contactphone" class="s-complex-input__label">Телефон</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form_input_group input_pl ur">
+                            <input type="text" class="base_input required" name="organization_name" placeholder="ФИО подписанта">
+                            <label for="organization_name" class="s-complex-input__label">ФИО подписанта</label>
+                        </div>
+                        <div class="form_input_group input_pl ur">
+                            <input type="text" class="base_input required" name="dolzh" placeholder="Должность">
+                            <label for="dolzh" class="s-complex-input__label">Должность</label>
+                        </div>
+                        <div class="form_input_group input_pl ur">
+                            <input type="text" class="base_input required" name="osnov" placeholder="На основании чего вы действуете">
+                            <label for="osnov" class="s-complex-input__label">На основании чего вы действуете</label>
+                        </div>
+                        <div class="form_input_group input_pl ur">
+                            <input type="text" class="base_input required" name="ur_address" placeholder="Юридический адрес">
+                            <label for="ur_address" class="s-complex-input__label">Юридический адрес</label>
+                        </div>
+                        <div class="form_input_group input_pl ur ">
+                            <input type="text" class="base_input required" name="fact_address" placeholder="Фактический адрес">
+                            <label for="fact_address" class="s-complex-input__label">Фактический адрес</label>
+                        </div>
+                        <div class="dart-row">
+                            <div class="ur source-col source-col-xl-4" style="--col-xl: 50%;">
+                                <div class="form_input_group input_pl">
+                                    <input type="text" class="base_input required" name="inn" placeholder="ИНН">
+                                    <label for="inn" class="s-complex-input__label">ИНН</label>
+                                </div>
+                            </div>
+                            <div class="ur source-col source-col-xl-4" style="--col-xl: 50%;">
+                                <div class="form_input_group input_pl">
+                                    <input type="text" class="base_input required" name="kpp" placeholder="КПП">
+                                    <label for="kpp" class="s-complex-input__label">КПП</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form_input_group input_pl ur">
+                            <input type="text" class="base_input required" name="ogrn" placeholder="ОГРН">
+                            <label for="ogrn" class="s-complex-input__label">ОГРН</label>
+                        </div>
+                        <div class="form_input_group input_pl ur">
+                            <input type="text" class="base_input required" name="bank" placeholder="Наименование банка">
+                            <label for="bank" class="s-complex-input__label">Наименование банка</label>
+                        </div>
+                        <div class="dart-row">
+                            <div class="ur source-col source-col-xl-4" style="--col-xl: 50%;">
+                                <div class="form_input_group input_pl">
+                                    <input type="text" class="base_input required" name="rasch" placeholder="Расчетный счет">
+                                    <label for="rasch" class="s-complex-input__label">Расчетный счет</label>
+                                </div>
+                            </div>
+                            <div class="ur source-col source-col-xl-4" style="--col-xl: 50%;">
+                                <div class="form_input_group input_pl">
+                                    <input type="text" class="base_input required" name="bik" placeholder="БИК">
+                                    <label for="bik" class="s-complex-input__label">БИК</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form_input_group input_pl fiz">
+                            <input type="text" class="base_input required" name="seriap" placeholder="Серия и номер паспорта">
+                            <label for="seriap" class="s-complex-input__label">Серия и номер паспорта</label>
+                        </div>
+                        <div class="dart-row">
+                            <div class="fiz source-col source-col-xl-4" style="--col-xl: 50%;">
+                                <div class="form_input_group input_pl">
+                                    <input type="text" class="base_input required" name="passport_kem" placeholder="Кем выдан">
+                                    <label for="passport_kem" class="s-complex-input__label">Кем выдан</label>
+                                </div>
+                            </div>
+                            <div class="fiz source-col source-col-xl-4" style="--col-xl: 50%;">
+                                <div class="form_input_group input_pl">
+                                    <input type="text" class="base_input required" name="passport_data" placeholder="Дата выдачи">
+                                    <label for="passport_data" class="s-complex-input__label">Дата выдачи</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dart-row">
+                            <div class="fiz source-col source-col-xl-4" style="--col-xl: 50%;">
+                                <div class="form_input_group input_pl">
+                                    <input type="text" class="base_input required" name="country" placeholder="Страна">
+                                    <label for="country" class="s-complex-input__label">Страна</label>
+                                </div>
+                            </div>
+                            <div class="fiz source-col source-col-xl-4" style="--col-xl: 50%;">
+                                <div class="form_input_group input_pl">
+                                    <input type="text" class="base_input required" name="index" placeholder="Индекс">
+                                    <label for="index" class="s-complex-input__label">Индекс</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form_input_group input_pl fiz">
+                            <input type="text" class="base_input required" name="address" placeholder="Адрес">
+                            <label for="address" class="s-complex-input__label">Адрес</label>
+                        </div>
+                        <div class="form_input_group">
+                            <div class="dart-row">
+                                <div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+                                    <button class="dart-btn dart-btn-primary dart-btn-rounded dart-btn-block" type="submit">Отправить</button>
+                                </div>
+                                <div class="source-col source-col-xl-4" style="--col-xl: 50%;">
+                                    <span class="policy">Нажимая кнопку отправить, я даю <a href="https://galileosky.ru/assets/files/docs/soglasie-na-obrabotku-personalnyix-dannyix-(1).pdf">согласие</a> на обработку моих персональных данных и принимаю <a href="https://galileosky.ru/assets/files/docs/politika-obrabotki-personalnyix-dannyix-(1).pdf">условия</a>.</span>
+                                </div>
+                            </div>		
+                        </div>
+                    </div>
+                </form>                
+            </div>
+        </div>
+    </div>
+</div>    
+      <dialog id="status"><button type="button" data-close-status aria-label="Закрыть">×</button><div class="statuses"></div></dialog>
+      <dialog id="thanks" class="source-dialog source-dialog--thanks">
+        <button type="button" data-close-thanks aria-label="Закрыть">×</button>
+        <div class="modal-content modal-content-dark">
+          <div class="modal-header"><h5 class="modal-title">Спасибо!</h5></div>
+          <div class="modal-body"><p>Заявка успешно отправлена</p></div>
+        </div>
+      </dialog>
+    </main>
+    {{> footer}}
+  </div>
+  <script src="/src/js/accordion.js" type="module"></script>
+  {{> scripts}}
+  <script type="module" src="/src/js/source-layout.js"></script>
+</body>
+</html>

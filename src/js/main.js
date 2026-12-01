@@ -5,6 +5,7 @@ import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 
 import 'swiper/css';
+import './modal.js';
 
 Fancybox.bind("[data-fancybox]", {
   dragToClose: false,

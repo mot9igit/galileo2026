@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  {{> meta }}
+</head>
+
+<body>
+  <div class="dart_wrapper">
+    {{> header}}
+    <div class="dart_main content-page">
+      <div class="content-hero" style="background-image: url(https://galileosky.ru/assets/templates/new_galileo/img/page-hero-bg-2.jpg)">
+        <div class="dart-container">
+          <div class="breadcrumbs">
+            <ul>
+              <li><a href="/">Главная</a></li>
+              <li><a href="/pages/support.html">Поддержка</a></li>
+              <li><span>Бета тестирование</span></li>
+            </ul>
+          </div>
+          <span class="content-hero__label">Поддержка</span>
+          <h1>Бета-версии для тестирования</h1>
+          <p class="content-hero__desc">
+            Эти версии содержат новейшие функции, но могут быть нестабильны.
+          </p>
+          <div class="content-hero__warning">Не используйте на боевых терминалах!</div>
+        </div>
+      </div>
+
+      <div class="section-default">
+        <div class="dart-container">
+          <div class="beta-item">
+            <div class="dart-row">
+              <div class="d-col-12 d-col-lg-7">
+                <h2 class="beta-item__title">Функционал разбора CAN шины <span class="beta-item__badge">BETA</span></h2>
+                <ul class="content-list">
+                  <li>Сервис Canbot предназначен для работы с CAN-шинами транспортных средств через терминалы GalileoSky. Устройство подключается к одной или двум CAN-шинам и в режиме реального времени принимает и логирует данные без необходимости отправки запросов.</li>
+                  <li>Для работы требуется установка специальной прошивки и скрипта-синхронизатора, а также настройка CAN-сканера в режиме «База ТС/Произвольный фильтр» с автоопределением скорости шины. Контроль приёма данных осуществляется через интерфейс Конфигуратора в разделе пользовательских параметров CAN-сканера.</li>
+                  <li>Данный функционал доступен для приборов Galileosky 10 с поддержкой sd/eMMC.</li>
+                </ul>
+              </div>
+              <div class="d-col-12 d-col-lg-5">
+                <div class="beta-item__download">
+                  <a href="https://galileosky.ru/downloads/programs/CustomConfigurator/Canbot_user_files.zip" class="dart-btn dart-btn-primary dart-btn-rounded" download>Скачать</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="beta-item">
+            <div class="dart-row">
+              <div class="d-col-12 d-col-lg-7">
+                <h2 class="beta-item__title">Поиск дискретных параметров CAN <span class="beta-item__badge">BETA</span></h2>
+                <ul class="content-list">
+                  <li>В Конфигураторе добавлен поиск дискретных параметров CAN. Функция позволяет автоматически находить дискретные состояния автомобиля: зажигание, двери, ручной тормоз, поворотники и другие.</li>
+                  <li>Функция доступна при локальном подключении (USB) на вкладке CAN → База данных Транспортных средств для приборов Galileosky 10 и XS INT/CAN на последних стабильных версиях прошивок.</li>
+                </ul>
+              </div>
+              <div class="d-col-12 d-col-lg-5">
+                <div class="beta-item__download">
+                  <a href="https://galileosky.ru/downloads/programs/CustomConfigurator/Searching_for_discrete_parameters.zip" class="dart-btn dart-btn-primary dart-btn-rounded" download>Скачать</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-default section-default-big-vpadding">
+        <div class="dart-container">
+          <div class="dart-row">
+            <div class="d-col-12 d-col-lg-4">
+              <div class="section-default__header">
+                <h2>Предложите доработку продукта</h2>
+              </div>
+            </div>
+            <div class="d-col-12 d-col-lg-8">
+              <form action="#" class="form-grow-up">
+                <div class="dart-row">
+                  <div class="d-col-12 d-col-md-6">
+                    <div class="dart-input dart-input-big"><input type="text" name="name" placeholder="Имя" autocomplete="on" /></div>
+                  </div>
+                  <div class="d-col-12 d-col-md-6">
+                    <div class="dart-input dart-input-big"><input type="text" name="contact" placeholder="Телефон" autocomplete="on" /></div>
+                  </div>
+                  <div class="d-col-12">
+                    <div class="dart-input dart-input-big"><textarea name="text" placeholder="Комментарий" autocomplete="off"></textarea></div>
+                  </div>
+                </div>
+                <div class="dart-btn-container">
+                  <button class="dart-btn dart-btn-primary dart-btn-medium" type="submit">Отправить</button>
+                  <span class="desc">Нажимая кнопку «Отправить», я даю <a href="https://galileosky.ru/assets/files/docs/soglasie-na-obrabotku-personalnyix-dannyix-(1).pdf" target="_blank">согласие</a> на обработку моих персональных данных и принимаю условия.</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {{> footer}}
+  </div>
+  {{> scripts}}
+</body>
+
+</html>

@@ -930,219 +930,289 @@
         </div>
         <div class="d-col-12 d-col-lg-9">
           <div class="section-default__content">
-            <div class="accordeon">
+            <div class="faq-accordion" data-accordion>
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>Есть ли готовые разборы и можем ли ими поделиться?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>Есть. Укажите марку и модель автомобиля в форме выше или пришлите нам запрос. Мы предоставим
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-1" data-accordion-trigger>
+                    <span>Есть ли готовые разборы и можем ли ими поделиться?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-1" role="region" aria-labelledby="can-faq-trigger-1" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>Есть. Укажите марку и модель автомобиля в форме выше или пришлите нам запрос. Мы предоставим
                         вам список параметров и команду на загрузку алгоритма с его описанием.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>На каких терминалах доступен CAN Сканер?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>Терминалы линеек Galileosky 10, Galileosky 7x, Galileosky 7, Base Block и Galileosky OBD-II.
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-2" data-accordion-trigger>
+                    <span>На каких терминалах доступен CAN Сканер?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-2" role="region" aria-labelledby="can-faq-trigger-2" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>Терминалы линеек Galileosky 10, Galileosky 7x, Galileosky 7, Base Block и Galileosky OBD-II.
                       </p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>В чем отличия CAN Сканера от CAN Logger?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>CAN Сканер позволяет получать онлайн данные из CAN-шины, обрабатывать их, и передавать на
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-3" data-accordion-trigger>
+                    <span>В чем отличия CAN Сканера от CAN Logger?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-3" role="region" aria-labelledby="can-faq-trigger-3" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>CAN Сканер позволяет получать онлайн данные из CAN-шины, обрабатывать их, и передавать на
                         сервер. CAN-логгер записывает лог работы CAN-шины: все сообщения в той же последовательности и
                         с тем же временем, как они передавались в CAN-шине. Полученный лог можно воспроизвести в любое
                         время, сидя за компьютером, и найти по нему нужные параметры.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>Как получить данные о топливе из CAN-шины?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <ol>
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-4" data-accordion-trigger>
+                    <span>Как получить данные о топливе из CAN-шины?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-4" role="region" aria-labelledby="can-faq-trigger-4" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <ol>
                         <li>Подключитесь к CAN-шине автомобиля и запустите процесс поиска параметров в CAN Сканере.
                         </li>
                         <li>Начните изменять уровень топлива: долейте топливо в бак, слейте его, или прямо
                           воздействуйте на поплавок.</li>
                         <li>Следите за изменяющимися параметрами в CAN Сканере.</li>
                       </ol>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>Работает ли CAN Сканер с бесконтактными считывателями?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>Да.</p>
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-5" data-accordion-trigger>
+                    <span>Работает ли CAN Сканер с бесконтактными считывателями?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-5" role="region" aria-labelledby="can-faq-trigger-5" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>Да.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>С какими протоколами работает CAN Сканер?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>J1939, J1979, FMS, CANopen, DeviceNet, CAN Kingdom, SDS, NMEA-2000, ARINC-825, UAVCAN и с
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-6" data-accordion-trigger>
+                    <span>С какими протоколами работает CAN Сканер?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-6" role="region" aria-labelledby="can-faq-trigger-6" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>J1939, J1979, FMS, CANopen, DeviceNet, CAN Kingdom, SDS, NMEA-2000, ARINC-825, UAVCAN и с
                         другими.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>Можно ли получать коды ошибок из CAN?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>Коды ошибок получать можно. Для этого используйте протокол J1979. Если протокол уникальный
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-7" data-accordion-trigger>
+                    <span>Можно ли получать коды ошибок из CAN?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-7" role="region" aria-labelledby="can-faq-trigger-7" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>Коды ошибок получать можно. Для этого используйте протокол J1979. Если протокол уникальный
                         для конкретной марки автомобиля, необходимо иметь формат запроса этих ошибок для их
                         считывания.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>OBD и CAN – это одно и то же?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>OBD – интерфейс подключения. CAN – среда передачи сигналов.</p>
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-8" data-accordion-trigger>
+                    <span>OBD и CAN – это одно и то же?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-8" role="region" aria-labelledby="can-faq-trigger-8" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>OBD – интерфейс подключения. CAN – среда передачи сигналов.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>Что делать, если данные CAN-шины не поступают?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>1. Проверьте физическое подключение терминала к CAN шине. 2. Проверьте напряжение на
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-9" data-accordion-trigger>
+                    <span>Что делать, если данные CAN-шины не поступают?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-9" role="region" aria-labelledby="can-faq-trigger-9" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>1. Проверьте физическое подключение терминала к CAN шине. 2. Проверьте напряжение на
                         проводах, CAN H = 3,5В, CAN L = 2,5В. 3. Смените скорость подключения. Или активируйте функцию
                         ActiveCan. Для этого отправьте команду ACTIVECAN 1 на вкладке Команды, либо установите галочку
                         "Я согласен" внизу страницы CAN Сканера.4. Возможно, что текущее подключение не имеет прямого
                         соединения с CAN-шиной и предназначено только для проведения диагностики авто.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>Как подключиться к CAN-шине, если машина на гарантии?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>Подключиться через OBD разъём. Либо использовать бесконтактные считывали.</p>
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-10" data-accordion-trigger>
+                    <span>Как подключиться к CAN-шине, если машина на гарантии?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-10" role="region" aria-labelledby="can-faq-trigger-10" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>Подключиться через OBD разъём. Либо использовать бесконтактные считывали.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>Как находить параметры, не находясь в машине?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>Запишите лог работы CAN-шины при помощи CAN-логгера. Этот файл вы можете обрабатывать в CAN
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-11" data-accordion-trigger>
+                    <span>Как находить параметры, не находясь в машине?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-11" role="region" aria-labelledby="can-faq-trigger-11" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>Запишите лог работы CAN-шины при помощи CAN-логгера. Этот файл вы можете обрабатывать в CAN
                         Сканере в удобном для вас месте.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>Можно ли работать с CAN данными в Easy Logic?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>Easy Logic поддерживает полноценную работу с CAN данными: получение, отправка и обработка
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-12" data-accordion-trigger>
+                    <span>Можно ли работать с CAN данными в Easy Logic?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-12" role="region" aria-labelledby="can-faq-trigger-12" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>Easy Logic поддерживает полноценную работу с CAN данными: получение, отправка и обработка
                         данных.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>С какими марками и моделями транспортных средств работает CAN Сканер?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>С любыми.</p>
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-13" data-accordion-trigger>
+                    <span>С какими марками и моделями транспортных средств работает CAN Сканер?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-13" role="region" aria-labelledby="can-faq-trigger-13" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>С любыми.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <!-- / item -->
               <!-- item -->
-              <div class="accordeon__item">
-                <div class="accordeon__panel_title">
-                  <span>Можно ли управлять автомобилем через CAN?</span>
-                </div>
-                <div class="accordeon__panel_content content-block__item">
-                  <div class="dart-row">
-                    <div class="d-col-xl-8">
-                      <p>Да. Для этого необходимо создать алгоритм Easy Logic, который будет по команде управлять
+              <div class="faq-accordion__item" data-accordion-item>
+                <h3 class="faq-accordion__heading">
+                  <button type="button" class="faq-accordion__trigger" id="can-faq-trigger-14" data-accordion-trigger>
+                    <span>Можно ли управлять автомобилем через CAN?</span>
+                    <span class="faq-accordion__icon" aria-hidden="true"></span>
+                  </button>
+                </h3>
+                <div class="faq-accordion__panel" id="can-faq-panel-14" role="region" aria-labelledby="can-faq-trigger-14" data-accordion-panel hidden>
+                  <div class="faq-accordion__body content-block__item">
+                    <div class="dart-row">
+                      <div class="d-col-12 d-col-xl-8">
+                        <p>Да. Для этого необходимо создать алгоритм Easy Logic, который будет по команде управлять
                         автомобилем.</p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1190,6 +1260,7 @@
   </div>
   {{> footer}}
   </div>
+  <script src="/src/js/accordion.js" type="module"></script>
   {{> scripts}}
 </body>
 

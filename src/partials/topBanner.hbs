@@ -1,0 +1,41 @@
+<div class="top_banner active">
+  <div class="dart-container">
+    <a href="https://stream.kontur.ru/landings/b5701d35-3ed0-4be4-8d20-ea79e153598f?utm_campaign=web">New AI Configurator features, the CAN bot personal account and more: watch on 06.10 at 12:00 (MSK)!</a>
+  </div>
+  <a href="#" class="banner_close" aria-label="Close banner">
+    <img src="/assets/templates/galileotlt/img/icons/close.svg" alt="close" />
+  </a>
+</div>
+<script>
+  (function () {
+    var banner = document.querySelector(".top_banner");
+    if (!banner) return;
+
+    var cookieName = "banner_show";
+    var cookieDays = 7;
+
+    function readCookie(name) {
+      var match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+      return match ? match[1] : "";
+    }
+
+    function writeCookie(name, value, days) {
+      var expires = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie = name + "=" + value + "; expires=" + expires + "; path=/; SameSite=Lax";
+    }
+
+    if (readCookie(cookieName)) {
+      banner.classList.remove("active");
+      return;
+    }
+
+    var closeBtn = banner.querySelector(".banner_close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        banner.classList.remove("active");
+        writeCookie(cookieName, "1", cookieDays);
+      });
+    }
+  })();
+</script>

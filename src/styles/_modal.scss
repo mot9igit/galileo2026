@@ -1,0 +1,86 @@
+.site-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(18, 19, 21, .7);
+
+  &[hidden] { display: none; }
+
+  &__content { width: min(100%, 640px); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 40px; border-radius: 24px; background: #fff; color: #121315; box-shadow: 0 24px 80px rgba(0, 0, 0, .25); }
+  &__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  &__title { margin: 0; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; font-weight: 600; }
+  &__close { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #eff0f2; color: #121315; font-size: 28px; line-height: 1; cursor: pointer; }
+  &__description { margin: 0 0 24px; font-size: 18px; line-height: 1.4; }
+  &__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  &__field { display: grid; gap: 8px; font-size: 16px; }
+  &__field--wide { grid-column: 1 / -1; }
+  &__field input, &__field textarea { width: 100%; min-width: 0; padding: 16px; border: 1px solid #cacdd1; border-radius: 12px; background: #f7f8f8; color: #121315; font: inherit; }
+  &__field textarea { resize: vertical; }
+  &__field :focus-visible, &__close:focus-visible, &__submit:focus-visible { outline: 2px solid #00b9f3; outline-offset: 2px; }
+  &__consent { display: block; margin: 20px 0; font-size: 14px; line-height: 1.5; }
+  &__consent input { margin: 0 6px 0 0; vertical-align: middle; }
+  &__consent a { color: #007fb3; text-decoration: underline; }
+  &__submit { border: 0; }
+  &__status { margin: 16px 0 0; color: #a33333; line-height: 1.4; }
+
+  @media (max-width: 600px) {
+    &__content { padding: 24px; }
+    &__fields { grid-template-columns: 1fr; }
+    &__submit { width: 100%; }
+  }
+}
+
+// Success message: works both on its own and inside a modal.
+.content_container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 0;
+  border-radius: 24px;
+  background: transparent;
+  text-align: center;
+
+  .title {
+    display: block;
+    color: var(--primary-bg);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .description {
+    display: block;
+    margin-top: 16px;
+    color: #34383f;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .buttons_container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  .buttons_container .dart-btn {
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    margin: 32px auto;
+    padding: 40px 24px;
+
+    .description { font-size: 18px; }
+    .buttons_container { margin-top: 32px; }
+    .buttons_container .dart-btn { width: 100%; }
+  }
+}
+
+.site-modal .content_container {
+  width: 100%;
+  margin: 0;
+  padding: 24px 0;
+  background: transparent;
+}

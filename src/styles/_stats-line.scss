@@ -1,0 +1,136 @@
+@use "vars" as *;
+
+.stats-line {
+  &::after {
+    content: "";
+    display: block;
+    width: 100vw;
+    height: clamp(80px, 8vw, 236px);
+    margin-top: 48px;
+    background-image: url("/assets/templates/galileotlt/img/line.svg");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% 100%;
+    pointer-events: none;
+  }
+
+  .stats-line__inner {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    width: 100%;
+  }
+
+  .stats-line__box {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stats-line__top {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 25px;
+    min-height: 150px;
+  }
+
+  .stats-line__icon {
+    height: 150px;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .stats-line__unit {
+    font-size: 30px;
+    line-height: 30px;
+    color: #00baf2;
+    margin-left: 15px;
+
+    &.stats-line__unit--before {
+      margin-left: 0;
+      margin-right: 15px;
+    }
+  }
+
+  .stats-line__sub {
+    margin-bottom: 50px;
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 500;
+    color: #121315;
+  }
+
+  .stats-line__note {
+    margin-bottom: 0;
+    font-size: 34px;
+    line-height: 40px;
+    color: #121315;
+  }
+
+  @media (max-width: $desktop) {
+    .stats-line__icon {
+      height: 114px;
+    }
+    .stats-line__unit {
+      font-size: 26px;
+      line-height: 26px;
+    }
+    .stats-line__sub {
+      font-size: 30px;
+      line-height: 36px;
+      margin-bottom: 30px;
+    }
+    .stats-line__note {
+      font-size: 24px;
+      line-height: 28px;
+    }
+  }
+
+  @media (max-width: $small-desktop) {
+    .stats-line__icon {
+      height: 90px;
+    }
+    .stats-line__sub {
+      font-size: 25px;
+      line-height: 25px;
+      margin-bottom: 25px;
+    }
+    .stats-line__note {
+      font-size: 20px;
+      line-height: 24px;
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: $tablets) {
+    .stats-line__inner {
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    &::after {
+      margin-top: 32px;
+    }
+
+    .stats-line__top {
+      min-height: 0;
+    }
+
+    .stats-line__note {
+      br {
+        display: none;
+      }
+    }
+  }
+}
+
+.stats-line__button {
+  width: 100%;
+  margin-top: 48px;
+  text-align: center;
+
+  @media (max-width: $tablets) {
+    margin-top: 32px;
+  }
+}

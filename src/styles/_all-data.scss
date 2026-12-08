@@ -1,0 +1,116 @@
+@use "vars" as *;
+
+.all-data {
+  .all-data__header {
+    text-align: center;
+    margin-bottom: 64px;
+    h2 {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+  }
+
+  .all-data__visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+
+  .all-data__center {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 80%;
+    max-width: 1274px;
+    height: auto;
+    border-radius: 24px;
+  }
+
+  .all-data__side {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    width: min(413px, 24%);
+    border-radius: 20px;
+    overflow: hidden;
+    pointer-events: none;
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    &--left {
+      left: 0;
+      &::before {
+        background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0) 100%);
+      }
+    }
+    &--right {
+      right: 0;
+      &::before {
+        background: linear-gradient(270deg, #fff 0%, rgba(255, 255, 255, 0) 100%);
+      }
+    }
+  }
+
+  .dart-btn.all-data__button {
+    display: flex;
+    width: fit-content;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  @media (max-width: $desktop) {
+    .all-data__header {
+      margin-bottom: 48px;
+    }
+    .all-data__side {
+      width: min(300px, 26%);
+    }
+  }
+
+  @media (max-width: $small-desktop) {
+    .all-data__center {
+      border-radius: 20px;
+    }
+    .all-data__side {
+      width: min(220px, 27%);
+      border-radius: 16px;
+    }
+  }
+
+  @media (max-width: $tablets) {
+    .all-data__header {
+      margin-bottom: 32px;
+    }
+    .all-data__visual {
+      margin-bottom: 32px;
+    }
+    .all-data__center {
+      border-radius: 16px;
+    }
+    .all-data__side {
+      width: 22%;
+      border-radius: 12px;
+    }
+  }
+
+  @media (max-width: $big-phones) {
+    .all-data__side {
+      display: none;
+    }
+    .all-data__center {
+      width: 100%;
+    }
+  }
+}

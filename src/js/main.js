@@ -215,6 +215,29 @@ if (newsSliders.length > 0) {
   })
 }
 
+// reviews slider
+const reviewsHomeSliders = document.querySelectorAll(".reviews-home__slider");
+if (reviewsHomeSliders.length > 0) {
+  reviewsHomeSliders.forEach((reviewsHomeSlider) => {
+    const slider = reviewsHomeSlider.querySelector(".reviews-home__swiper");
+    const prevBtn = reviewsHomeSlider.querySelector(".reviews-home__button-prev");
+    const nextBtn = reviewsHomeSlider.querySelector(".reviews-home__button-next");
+    new Swiper(slider, {
+      modules: [Navigation],
+      slidesPerView: 1,
+      spaceBetween: 16,
+      navigation: {
+        prevEl: prevBtn,
+        nextEl: nextBtn,
+      },
+      breakpoints: {
+        768: { slidesPerView: 1, spaceBetween: 24 },
+        1440: { slidesPerView: 2, spaceBetween: 32 },
+      },
+    });
+  });
+}
+
 // sliders 
 const casesSliders = document.querySelectorAll(".cases-slider");
 if (casesSliders.length > 0) {

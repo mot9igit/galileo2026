@@ -14,6 +14,10 @@
 @use "content-pages";
 @use "modal";
 @use "stats-line";
+@use "all-data";
+@use "partners-marquee";
+@use "reviews-home";
+@use "ai-configurator-promo";
 
 body {
   font-family: "Graphik LCG", sans-serif;
@@ -148,6 +152,8 @@ body {
     margin-bottom: $main-padding;
   }
   .technology {
+    display: flex;
+    flex-direction: column;
     background: #000;
     border-radius: 24px;
     height: 100%;
@@ -176,7 +182,6 @@ body {
       padding-bottom: 18px;
       span {
         word-spacing: 100vw;
-        background: #000;
         font-style: normal;
         font-weight: 500;
         font-size: 76px;
@@ -196,30 +201,29 @@ body {
         line-height: 1.3;
         letter-spacing: -0.02em;
         color: #858d96;
-        background: #000;
       }
     }
-    a {
-      display: inline-block;
-      background: #000;
+    .technology__button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 16px 28px !important;
+      border-radius: 16px;
       font-style: normal;
-      font-weight: 400;
-      font-size: 20px;
+      font-weight: 500;
+      font-size: 18px;
       line-height: 1.3;
       letter-spacing: -0.02em;
-      color: #00b9f3;
-      transition: all 0.2s ease;
-      &:hover {
-        text-decoration: underline;
-        transition: all 0.2s ease;
-      }
+      white-space: nowrap;
     }
     @media (max-width: $desktop) {
-      min-height: 419px;
+      min-height: 433px;
       padding: 32px 24px;
       .technology__title {
         span {
-          font-size: 56px;
+          font-size: 64px;
         }
       }
       .technology__text {
@@ -229,7 +233,7 @@ body {
       }
     }
     @media (max-width: $tablets) {
-      min-height: 419px;
+      min-height: 400px;
       padding: 32px 24px;
       .technology__title {
         span {
@@ -240,6 +244,10 @@ body {
         span {
           font-size: 18px;
         }
+      }
+      .technology__button {
+        padding: 14px 24px !important;
+        font-size: 16px;
       }
     }
   }

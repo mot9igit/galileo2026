@@ -1,0 +1,99 @@
+@use "vars" as *;
+
+.reviews-home {
+  .reviews-home__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    .reviews-home__preheader {
+      display: block;
+      margin-bottom: 12px;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 26px;
+      line-height: 1.3;
+      color: #9d9fa0;
+    }
+    h2 {
+      max-width: 100%;
+    }
+  }
+
+  .reviews-home__all {
+    flex: 0 0 auto;
+  }
+
+  .reviews-home__slider {
+    position: relative;
+  }
+
+  .reviews-home__swiper {
+    .swiper-wrapper {
+      height: auto !important;
+    }
+    .swiper-slide {
+      display: flex;
+      height: auto;
+    }
+    .review-card {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .reviews-home__button-prev,
+  .reviews-home__button-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #fff;
+    background-image: url("/assets/templates/galileotlt/img/slider-button.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 24px;
+    box-shadow: 0 8px 24px rgba(18, 19, 21, 0.16);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  .reviews-home__button-prev {
+    left: 12px;
+  }
+
+  .reviews-home__button-next {
+    right: 12px;
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  @media (max-width: $desktop) {
+    .reviews-home__preheader {
+      font-size: 20px;
+    }
+  }
+
+  @media (max-width: $tablets) {
+    .reviews-home__header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .reviews-home__preheader {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+    .reviews-home__button-prev,
+    .reviews-home__button-next {
+      display: none;
+    }
+  }
+}
